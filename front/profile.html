@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Origo – Mon Profil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── COULEURS EXACTES DU LOGIN ── */
+    :root {
+      --primary:      #2152bd;
+      --primary-dark: #2563EB;
+      --primary-light:#799deb;
+      --blue-light:   #DBEAFE;
+      --bg:           #f0f3fd;
+      --surface:      #FFFFFF;
+      --text:         #0a0b22;
+      --text-muted:   #6B7280;
+      --border:       #a1b6e4;
+      --shadow:       rgba(22, 67, 163, 0.12);
+    }
+    [data-theme="dark"] {
+  --bg:          #0a0e12;
+  --surface:     #11161f;
+  --text:        #e8eff5;
+  --text-muted:  #799deb;
+  --border:      #0e2c6b;
+  --blue-light:  #1e293b;
+  --shadow:      rgba(0, 0, 0, 0.3);
+}
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    /* ── STRUCTURE FULL PAGE ── */
+    .profile-layout {
+      display: flex;
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+
+    /* ── COLONNE GAUCHE (400px) ── */
+    .left-col {
+      flex: 0 0 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 40px var(--shadow);
+      text-align: center;
+      position: sticky;
+      top: 2rem;
+    }
+
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      border: 4px solid var(--primary);
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      color: var(--primary);
+      overflow: hidden;
+    }
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .left-col h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: 26px;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .left-col .role-badge {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--primary);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .bio {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .btn-edit {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Sora', sans-serif;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 1.5rem;
+    }
+    .btn-edit:hover { background: var(--primary-dark); }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 1.5rem;
+    }
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .join-date {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ── COLONNE DROITE (Le reste de l'espace) ── */
+    .right-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Cartes d'information */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px var(--shadow);
+    }
+
+    .card-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 10px;
+    }
+
+    /* Grille d'infos personnelles */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .info-item { display: flex; flex-direction: column; gap: 5px; }
+    .info-label { font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+    .info-value { font-size: 16px; color: var(--text); font-weight: 500; }
+
+    /* Tags (Compétences & Intérêts) */
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tag {
+      padding: 8px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .tag.skill {
+      background: var(--blue-light);
+      color: var(--primary);
+      border: none;
+      font-weight: 600;
+    }
+
+    /* Projets & Réalisations */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .project-item {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--bg);
+      transition: 0.2s;
+    }
+    .project-item:hover {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .project-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .project-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .profile-layout { flex-direction: column; }
+      .left-col { flex: none; width: 100%; position: static; }
+    }
+  </style>
+</head>
+<body>
+    <button onclick="toggleTheme()" style="position:fixed; top:20px; right:20px; z-index:999; cursor:pointer; padding:12px; border-radius:50%; border:1px solid var(--border); background:var(--surface);">🌓</button>
+  <div class="profile-layout">
+    
+    <div class="left-col">
+      <div class="profile-pic">
+      </div>
+      <h1>Yacine</h1>
+      <div class="role-badge">Étudiant & Compétiteur</div>
+      
+      <p class="bio">
+        Passionné par la stratégie et la compétition, que ce soit sur un échiquier, un terrain de basket ou derrière un écran pour relever des défis de cybersécurité.
+      </p>
+
+      <button class="btn-edit">Modifier mon profil</button>
+
+      <div class="social-links">
+        <a href="#" title="TryHackMe">THM</a>
+        <a href="#" title="LinkedIn">IN</a>
+        <a href="#" title="Instagram">IG</a>
+      </div>
+
+      <div class="join-date">Membre depuis Janvier 2026</div>
+    </div>
+    <div class="right-col">
+      <div class="info-card">
+        <h2 class="card-title">Informations Générales</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Nom Complet</span>
+            <span class="info-value">Yacine</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Email</span>
+            <span class="info-value">yacine@exemple.dz</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Téléphone</span>
+            <span class="info-value">+213 555 00 00 00</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Statut</span>
+            <span class="info-value">Étudiant Universitaire</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Club / Équipe</span>
+            <span class="info-value">Équipe Universitaire de Basketball</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Rôle</span>
+            <span class="info-value">Joueur & Membre Club d'Échecs</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h2 class="card-title">Profil & Intérêts</h2>
+        
+        <h3 style="font-size:15px; margin-bottom:10px; color:var(--text-muted);">Mes Compétences & Qualités</h3>
+        <div class="tags-container" style="margin-bottom: 1.5rem;">
+          <span class="tag skill">Stratégie (Échecs)</span>
+          <span class="tag skill">Esprit d'équipe</span>
+          <span class="tag skill">Analyse de vulnérabilités</span>
+          <span class="tag skill">Endurance physique</span>
+        </div>
+
+        <h3 style="font-size:15px; margin-bottom:10px; color:var(--text-muted);">Ce qui m'intéresse</h3>
+        <div class="tags-container">
+          <span class="tag"> Jeux d'Échecs</span>
+          <span class="tag"> Basketball</span>
+          <span class="tag"> Cybersécurité</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h2 class="card-title"> Mes Réalisations & Parcours</h2>
+        
+        <div class="project-list">
+          
+          <div class="project-item">
+            <div class="project-title">🥇 Champion Régional de Jeux d'Échecs</div>
+            <div class="project-desc">
+              Vainqueur de la compétition régionale. J'ai affronté des joueurs de haut niveau, ce qui m'a appris à gérer la pression, anticiper les coups de l'adversaire et élaborer des stratégies complexes en temps limité.
+            </div>
+          </div>
+          
+          <div class="project-item">
+            <div class="project-title"> Matchs de Basketball (Régional & National)</div>
+            <div class="project-desc">
+              Participation active à plusieurs tournois régionaux et nationaux. Excellente expérience en matière de cohésion d'équipe, de communication sur le terrain et de dépassement de soi lors des matchs décisifs.
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-title"> Laboratoires Cybersécurité - TryHackMe</div>
+            <div class="project-desc">
+              Résolution régulière de défis et de "rooms" sur la plateforme TryHackMe. Apprentissage continu des techniques d'attaque et de défense, en appliquant ma logique stratégique des échecs à la sécurité informatique.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', newTheme);
+  }
+</script>
+</body>
+</html>

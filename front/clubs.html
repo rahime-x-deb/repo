@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Origo – Répertoire des Clubs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* COULEURS ET THÈMES */
+    :root {
+      --primary:      #2152bd; 
+      --primary-light:#DBEAFE;
+      --primary-hover:#2563EB;
+      --bg:           #f0f3fd; 
+      --surface:      #ffffff;
+      --text:         #0a0b22;
+      --text-muted:   #6b7280;
+      --border:       #a1b6e4;
+      --sidebar-w:    260px;
+      --topbar-h:     70px;
+    }
+
+    [data-theme="dark"] {
+      --primary:      #3b82f6; 
+      --primary-light:#1e3a8a;
+      --primary-hover:#60a5fa;
+      --bg:           #0a0e12; 
+      --surface:      #11161f;
+      --text:         #e8eff5;
+      --text-muted:   #799deb;
+      --border:       #0e2c6b;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ══ MENU À GAUCHE (SIDEBAR INCHANGÉ) ══ */
+    .sidebar {
+      position: fixed; left:0; top:0; bottom:0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 2px solid var(--border);
+      display: flex; flex-direction: column;
+      z-index: 50;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .sidebar-logo {
+      display: flex; align-items: center; gap: 15px;
+      padding: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .logo-icon {
+      width: 45px; height: 45px; border-radius: 12px;
+      background: var(--primary); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .logo-text { font-family:'Sora',sans-serif; font-size:24px; font-weight:700; color:var(--primary); }
+
+    .nav-section { padding: 0 1rem; flex-grow: 1; }
+    .nav-label { font-size:14px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:1rem; padding-left:10px; }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 15px;
+      padding: 12px 15px; border-radius: 12px;
+      color: var(--text); font-size:18px; font-weight:600;
+      cursor: pointer; transition: all 0.2s; margin-bottom:8px;
+      text-decoration: none;
+    }
+    .nav-item:hover { background: var(--primary-light); color: var(--primary); }
+    .nav-item.active { background: var(--primary); color: white; }
+    .nav-icon { font-size: 22px; }
+
+    /* ══ EN HAUT (TOPBAR) ══ */
+    .topbar {
+      position: fixed; top:0; left:var(--sidebar-w); right:0;
+      height: var(--topbar-h); background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: flex-end;
+      padding: 0 2rem; z-index: 40;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .topbar-actions { display:flex; align-items:center; gap:15px; }
+    .icon-btn {
+      width:45px; height:45px; border-radius:12px;
+      background: var(--bg); border: 2px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; font-size:20px;
+    }
+    .profile-btn {
+      display:flex; align-items:center; gap:10px;
+      padding:5px 15px 5px 5px; border-radius:25px;
+      background:var(--bg); border:2px solid var(--border); cursor:pointer;
+    }
+    .avatar { width:35px; height:35px; border-radius:50%; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; }
+
+    /* ══ MILIEU (MAIN CONTENT - LES CLUBS) ══ */
+    .main {
+      margin-left: var(--sidebar-w); margin-top: var(--topbar-h);
+      padding: 2rem; flex:1; width: calc(100% - var(--sidebar-w));
+    }
+    
+    /* DESIGN LIGNE POUR LES CLUBS */
+    .club-row {
+      display: flex; align-items: center; gap: 20px;
+      background: var(--surface); padding: 20px; border-radius: 15px;
+      border: 1px solid var(--border); margin-bottom: 15px;
+      transition: 0.2s;
+    }
+    .club-row:hover { border-color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+    .club-icon { width: 50px; height: 50px; background: var(--bg); border-radius: 12px; display:flex; align-items:center; justify-content:center; font-size:24px; }
+    .club-info { flex: 1; }
+    .club-name { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .club-def { font-size: 14px; color: var(--text-muted); }
+    .club-addr { font-size: 13px; font-weight: 600; color: var(--text); }
+
+    /* ══ PETITE MESSAGERIE EN BAS À GAUCHE ══ */
+    .mini-chat {
+      position: fixed; bottom: 0; left: calc(var(--sidebar-w) + 20px);
+      width: 300px; background: var(--surface); border: 2px solid var(--border);
+      border-bottom: none; border-radius: 15px 15px 0 0; z-index: 100;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+    }
+    .chat-header {
+      background: var(--primary); color: white; padding: 12px 15px;
+      border-radius: 12px 12px 0 0; font-weight: bold; font-size: 16px;
+      display: flex; justify-content: space-between; cursor: pointer;
+    }
+    .chat-body { padding: 15px; max-height: 200px; overflow-y: auto; display:none; }
+    .chat-msg { margin-bottom: 10px; font-size: 14px; border-bottom: 1px solid var(--bg); padding-bottom:5px;}
+    .chat-msg strong { color: var(--primary); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌟</div>
+      <div class="logo-text">Origo</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Mon Menu</div>
+      <a class="nav-item"><span class="nav-icon">🏠</span> Accueil</a>
+      <a class="nav-item"><span class="nav-icon">🏆</span> Classement</a>
+      <a class="nav-item active"><span class="nav-icon">🔭</span> Les Clubs</a>
+      <a class="nav-item"><span class="nav-icon">📅</span> Événements</a>
+      <a class="nav-item"><span class="nav-icon">💡</span> Mes Projets</a>
+    </div>
+    
+    <div style="padding: 1rem;">
+      <div class="nav-item" onclick="toggleMode()" style="background: var(--bg); border: 1px solid var(--border);">
+        <span class="nav-icon" id="mode-icon">🌙</span> 
+        <span id="mode-label">Mode Sombre</span>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-actions">
+      <div class="icon-btn">🔔</div>
+      <div class="profile-btn">
+        <div class="avatar">YA</div>
+        <span style="font-weight:bold; font-size:16px;">Yacine</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 style="margin-bottom: 2rem; font-family: 'Sora', sans-serif;">Répertoire des Clubs & Entreprises</h1>
+    
+    <div id="club-list"></div>
+  </main>
+
+  <div class="mini-chat" onclick="document.getElementById('chatBody').style.display = document.getElementById('chatBody').style.display === 'block' ? 'none' : 'block'">
+    <div class="chat-header">
+      <span>💬 Mes Messages (2)</span>
+      <span>▲</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg">
+        <strong>Sami :</strong> Tu viens à la réunion de demain ?
+      </div>
+      <div class="chat-msg">
+        <strong>Lina :</strong> Super ton projet en informatique !
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Gestion du Mode Sombre / Clair
+    function toggleMode() {
+        const html = document.documentElement;
+        const isDark = html.getAttribute("data-theme") === "dark";
+        
+        html.setAttribute("data-theme", isDark ? "light" : "dark");
+        
+        document.getElementById("mode-icon").textContent = isDark ? "🌙" : "☀️";
+        document.getElementById("mode-label").textContent = isDark ? "Mode Sombre" : "Mode Clair";
+    }
+
+    // Liste des clubs
+    const clubs = [
+      { nom: "Club Robotique ESI", def: "Innovation IA et systèmes embarqués.", addr: "📍 Oued Smar, Alger" },
+      { nom: "Association GreenEarth", def: "Projets écologiques et recyclage.", addr: "📍 Bab Ezzouar, Alger" },
+      { nom: "Startup InnovTech", def: "Incubateur de solutions numériques.", addr: "📍 Hydra, Alger" },
+      { nom: "Club Échecs Master", def: "Stratégie et tournois nationaux.", addr: "📍 Oran, Centre-ville" },
+      { nom: "Esprit Basket Club", def: "Coaching et championnats de sport.", addr: "📍 Constantine, Pôle Sud" },
+      { nom: "Design & Arts Lab", def: "Créativité numérique et design.", addr: "📍 Annaba, Université" },
+      { nom: "Code Academy DZ", def: "Formation gratuite en programmation.", addr: "📍 Blida, Centre" }
+    ];
+
+    // Affichage automatique dans la zone principale
+    const container = document.getElementById('club-list');
+    if(container){
+        clubs.forEach(club => {
+            container.innerHTML += `
+            <div class="club-row">
+                <div class="club-icon">🏢</div>
+                <div class="club-info">
+                    <div class="club-name">${club.nom}</div>
+                    <div class="club-def">${club.def}</div>
+                </div>
+                <div class="club-addr">${club.addr}</div>
+            </div>`;
+        });
+    }
+  </script>
+</body>
+</html>

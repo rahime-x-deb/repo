@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Origo – Complète ton profil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:      #2152bd;
+      --primary-dark: #2563EB;
+      --primary-light:#799deb;
+      --blue-light:   #DBEAFE;
+      --bg:           #f0f3fd;
+      --surface:      #FFFFFF;
+      --text:         #0a0b22;
+      --text-muted:   #6B7280;
+      --border:       #a1b6e4;
+      --input-bg:     #F9FAFB;
+      --shadow:       rgba(22, 67, 163, 0.12);
+    }
+    
+    [data-theme="dark"] {
+      --bg:          #0a0e12;
+      --surface:     #11161f;
+      --text:        #e8eff5;
+      --text-muted:  #799deb;
+      --border:      #0e2c6b;
+      --input-bg:    #0d101a;
+      --shadow:      rgba(0, 121, 201, 0.1);
+      --primary-light:#0d172b;
+      --blue-light:  #0d1a2e;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Décorations de fond (comme le login) */
+    body::before {
+      content: ''; position: fixed; top: -120px; left: -120px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(22, 43, 163, 0.15) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    body::after {
+      content: ''; position: fixed; bottom: -100px; right: -100px;
+      width: 350px; height: 350px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── CONTENEUR PRINCIPAL ── */
+    .onboarding-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 650px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(2rem, 5vw, 3rem);
+      box-shadow: 0 8px 40px var(--shadow);
+      animation: slideUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .header-section { text-align: center; margin-bottom: 2.5rem; }
+    .header-section h1 {
+      font-family: 'Sora', sans-serif; font-size: 28px;
+      color: var(--text); margin-bottom: 10px;
+    }
+    .header-section p { font-size: 15px; color: var(--text-muted); }
+
+    /* ── FORMULAIRE ── */
+    .form-group { margin-bottom: 1.8rem; }
+    .form-group label {
+      display: block; font-family: 'Sora', sans-serif; font-size: 14px;
+      font-weight: 600; color: var(--text); margin-bottom: 10px;
+    }
+
+    /* Inputs classiques */
+    input[type="text"], input[type="number"], select {
+      width: 100%; padding: 14px 16px;
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 12px; font-size: 15px; color: var(--text);
+      outline: none; transition: 0.2s; font-family: 'Inter', sans-serif;
+    }
+    input:focus, select:focus { border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px var(--blue-light); }
+
+    /* Grille pour Âge / Wilaya */
+    .row-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 15px; }
+
+    /* Boutons de sélection (Statut, Thèmes) */
+    .pills-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      padding: 10px 18px; border: 1px solid var(--border);
+      border-radius: 20px; font-size: 14px; font-weight: 500;
+      color: var(--text-muted); cursor: pointer; transition: 0.2s;
+      background: var(--surface); user-select: none;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+    /* Compétences (Tags) */
+    .skills-container {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .skill-tag {
+      background: var(--blue-light); color: var(--primary);
+      padding: 6px 12px; border-radius: 8px; font-size: 13px;
+      font-weight: 600; display: flex; align-items: center; gap: 6px;
+    }
+    .skill-tag span { cursor: pointer; font-weight: bold; }
+
+    /* Bouton de validation */
+    .btn-submit {
+      width: 100%; padding: 16px; margin-top: 1rem;
+      background: var(--primary); color: white;
+      border: none; border-radius: 12px;
+      font-size: 16px; font-weight: 600; font-family: 'Sora', sans-serif;
+      cursor: pointer; transition: 0.2s;
+    }
+    .btn-submit:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-submit:active { transform: translateY(0); }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .row-2 { grid-template-columns: 1fr; }
+      .onboarding-container { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+    <button onclick="toggleTheme()" style="position:fixed; top:20px; right:20px; z-index:99; cursor:pointer; padding:10px; border-radius:50%; border:1px solid var(--border); background:var(--surface);">🌓</button>
+  <div class="onboarding-container">
+    <div class="header-section">
+      <h1>Bienvenue sur Origo ! 🚀</h1>
+      <p>Dis-nous en un peu plus sur toi pour qu'on puisse te proposer les meilleurs projets et clubs.</p>
+    </div>
+
+    <!-- 1. STATUT -->
+    <div class="form-group">
+      <label>Quel est ton statut actuel ?</label>
+      <div class="pills-group" id="status-group">
+        <div class="pill active" onclick="selectSingle(this, 'status-group')">Élève</div>
+        <div class="pill" onclick="selectSingle(this, 'status-group')">Étudiant</div>
+        <div class="pill" onclick="selectSingle(this, 'status-group')">Travailleur</div>
+        <div class="pill" onclick="selectSingle(this, 'status-group')">À la recherche d'emploi</div>
+      </div>
+    </div>
+
+    <!-- 2. AGE & WILAYA -->
+    <div class="row-2">
+      <div class="form-group">
+        <label>Ton Âge</label>
+        <input type="number" placeholder="Ex: 18" min="10" max="99">
+      </div>
+      <div class="form-group">
+        <label>Ta Wilaya</label>
+        <select>
+          <option value="" disabled selected>Sélectionne ta wilaya...</option>
+          <option value="16">16 - Alger</option>
+          <option value="31">31 - Oran</option>
+          <option value="25">25 - Constantine</option>
+          <option value="09">09 - Blida</option>
+          <!-- Ajoute les autres wilayas ici -->
+        </select>
+      </div>
+    </div>
+
+    <!-- 3. THÈMES -->
+    <div class="form-group">
+      <label>Qu'est-ce qui t'intéresse le plus ? (Choisis-en plusieurs)</label>
+      <div class="pills-group" id="themes-group">
+        <div class="pill" onclick="toggleMulti(this)">💻 Informatique & Tech</div>
+        <div class="pill" onclick="toggleMulti(this)">🎨 Art & Design</div>
+        <div class="pill" onclick="toggleMulti(this)">⚽ Sport</div>
+        <div class="pill" onclick="toggleMulti(this)">🧪 Sciences & IA</div>
+        <div class="pill" onclick="toggleMulti(this)">🚀 Entrepreneuriat</div>
+        <div class="pill" onclick="toggleMulti(this)">🌍 Écologie</div>
+      </div>
+    </div>
+
+    <!-- 4. COMPÉTENCES -->
+    <div class="form-group">
+      <label>Quelles sont tes compétences ? (Ce que tu maîtrises)</label>
+      <input type="text" id="skill-input" placeholder="Ex: JavaScript, Dessin, Cybersécurité... (Appuie sur Entrée)">
+      <div class="skills-container" id="skills-list">
+        <!-- Les tags s'ajouteront ici -->
+      </div>
+    </div>
+
+    <!-- 5. OBJECTIF CLUB / ENTREPRISE -->
+    <div class="form-group">
+      <label>Quel club ou entreprise aimerais-tu rejoindre ? (Optionnel)</label>
+      <input type="text" placeholder="Ex: Club Scientifique ESI, Startup X, Équipe de foot locale...">
+    </div>
+
+    <button class="btn-submit" onclick="window.location.href='#'">Créer mon profil</button>
+  </div>
+
+  <script>
+    // Choix unique (pour le statut)
+    function selectSingle(element, groupId) {
+      const group = document.getElementById(groupId);
+      const pills = group.querySelectorAll('.pill');
+      pills.forEach(p => p.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    // Choix multiple (pour les thèmes)
+    function toggleMulti(element) {
+      element.classList.toggle('active');
+    }
+
+    // Ajout de compétences avec la touche Entrée
+    const skillInput = document.getElementById('skill-input');
+    const skillsList = document.getElementById('skills-list');
+
+    skillInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter' && this.value.trim() !== '') {
+        e.preventDefault(); // Empêche de valider un formulaire si présent
+        
+        // Créer l'élément tag
+        const tag = document.createElement('div');
+        tag.className = 'skill-tag';
+        tag.innerHTML = `${this.value.trim()} <span onclick="this.parentElement.remove()">✕</span>`;
+        
+        // Ajouter au conteneur et vider l'input
+        skillsList.appendChild(tag);
+        this.value = '';
+      }
+    });
+    function toggleTheme() {
+  const html = document.documentElement;
+  const currentTheme = html.getAttribute('data-theme');
+  html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark');
+}
+  </script>
+
+</body>
+</html>

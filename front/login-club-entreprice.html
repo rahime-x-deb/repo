@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Origo – Cockpit Club</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2152bd; --bg: #f0f3fd; --surface: #ffffff;
+      --text: #0a0b22; --text-muted: #6b7280; --border: #a1b6e4;
+      --sidebar-w: 260px;
+    }
+    [data-theme="dark"] {
+      --bg: #0a0e12; --surface: #11161f; --text: #e8eff5; --border: #0e2c6b;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); display: flex; transition: 0.3s; }
+
+    /* SIDEBAR PILOTAGE */
+    .sidebar { width: var(--sidebar-w); height: 100vh; background: var(--surface); border-right: 2px solid var(--border); padding: 1.5rem; position: fixed; }
+    .nav-item { padding: 12px; margin-bottom: 10px; border-radius: 10px; cursor: pointer; font-weight: 600; display:flex; align-items:center; gap:10px; }
+    .nav-item:hover { background: var(--bg); }
+    .nav-item.active { background: var(--primary); color: white; }
+
+    /* MAIN COCKPIT */
+    .main { margin-left: var(--sidebar-w); padding: 2rem; width: calc(100% - var(--sidebar-w)); }
+    .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    
+    .card { background: var(--surface); padding: 2rem; border-radius: 20px; border: 2px solid var(--border); }
+    .stat-box { display: flex; justify-content: space-between; margin-top: 1rem; }
+    
+    .btn-action { width: 100%; padding: 15px; margin-bottom: 10px; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div style="font-size:24px; font-weight:800; color:var(--primary); margin-bottom:2rem;">Origo Admin</div>
+    <div class="nav-item active">📊 Tableau de bord</div>
+    <div class="nav-item">👥 Gestion Membres</div>
+    <div class="nav-item">💰 Comptabilité</div>
+    <div class="nav-item">🚀 Projets</div>
+    <div class="nav-item" onclick="toggleMode()" style="margin-top:auto; border:1px solid var(--border);">🌓 Changer Thème</div>
+  </aside>
+
+  <main class="main">
+    <div class="dashboard-grid">
+      <!-- Colonne Gauche -->
+      <div>
+        <div class="card" style="margin-bottom:20px;">
+          <h1>Gestion Club : Robotique ESI</h1>
+          <p style="color:var(--text-muted);">Bienvenue dans votre interface de pilotage.</p>
+        </div>
+        
+        <div class="card">
+          <h2>Santé du Club</h2>
+          <div style="height:15px; background:var(--bg); border-radius:10px; margin:20px 0;">
+            <div style="width:75%; height:100%; background:var(--primary); border-radius:10px;"></div>
+          </div>
+          <p>Progression annuelle : 75%</p>
+        </div>
+      </div>
+
+      <!-- Colonne Droite -->
+      <div class="card">
+        <h2>⚡ Actions Rapides</h2>
+        <button class="btn-action" style="background:var(--primary); color:white;">+ Créer Événement</button>
+        <button class="btn-action" style="background:var(--bg); color:var(--text);">Exporter Membres</button>
+        <button class="btn-action" style="background:var(--bg); color:var(--text);">Modifier Profil</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleMode() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+    }
+  </script>
+</body>
+</html>

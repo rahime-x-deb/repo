@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Origo – Accueil Jeunes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* COULEURS DU LOGIN */
+    :root {
+      --primary:      #2152bd; 
+      --primary-light:#DBEAFE;
+      --primary-hover:#2563EB;
+      --bg:           #f0f3fd; 
+      --surface:      #ffffff;
+      --text:         #0a0b22;
+      --text-muted:   #6b7280;
+      --border:       #a1b6e4;
+      --sidebar-w:    260px;
+      --topbar-h:     70px;
+    }
+
+    /* 🌙 AJOUT DES COULEURS DU MODE SOMBRE ICI */
+    [data-theme="dark"] {
+      --primary:      #3b82f6; 
+      --primary-light:#1e3a8a;
+      --primary-hover:#60a5fa;
+      --bg:           #0a0e12; 
+      --surface:      #11161f;
+      --text:         #e8eff5;
+      --text-muted:   #799deb;
+      --border:       #0e2c6b;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      transition: background 0.3s, color 0.3s; /* Transition douce */
+    }
+
+    /* ══ MENU À GAUCHE (SIDEBAR) ══ */
+    .sidebar {
+      position: fixed; left:0; top:0; bottom:0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 2px solid var(--border);
+      display: flex; flex-direction: column;
+      z-index: 50;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .sidebar-logo {
+      display: flex; align-items: center; gap: 15px;
+      padding: 1.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .logo-icon {
+      width: 45px; height: 45px; border-radius: 12px;
+      background: var(--primary); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .logo-text { font-family:'Sora',sans-serif; font-size:24px; font-weight:700; color:var(--primary); }
+
+    .nav-section { padding: 1.5rem 1rem 0; flex-grow: 1; }
+    .nav-label { font-size:14px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:1rem; padding-left:10px; }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 15px;
+      padding: 12px 15px; border-radius: 12px;
+      color: var(--text); font-size:18px; font-weight:600;
+      cursor: pointer; transition: all 0.2s; margin-bottom:8px;
+      text-decoration: none;
+    }
+    .nav-item:hover { background: var(--primary-light); color: var(--primary); }
+    .nav-item.active { background: var(--primary); color: white; }
+    .nav-item .nav-icon { font-size: 22px; }
+
+    /* ══ EN HAUT (TOPBAR) ══ */
+    .topbar {
+      position: fixed; top:0; left:var(--sidebar-w); right:0;
+      height: var(--topbar-h); background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: flex-end;
+      padding: 0 2rem; z-index: 40;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .topbar-actions { display:flex; align-items:center; gap:15px; }
+    .icon-btn {
+      width:45px; height:45px; border-radius:12px;
+      background: var(--bg); border: 2px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; font-size:20px;
+    }
+    .profile-btn {
+      display:flex; align-items:center; gap:10px;
+      padding:5px 15px 5px 5px; border-radius:25px;
+      background:var(--bg); border:2px solid var(--border); cursor:pointer;
+    }
+    .avatar { width:35px; height:35px; border-radius:50%; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; }
+
+    /* ══ MILIEU (MAIN CONTENT) ══ */
+    .main {
+      margin-left: var(--sidebar-w); margin-top: var(--topbar-h);
+      padding: 2rem; flex:1; width: calc(100% - var(--sidebar-w));
+    }
+
+    /* 1. Zone "EN GROS" (Accueil & Recherche) */
+    .hero-section {
+      background: var(--surface); border-radius: 20px; padding: 2.5rem;
+      text-align: center; border: 2px solid var(--border);
+      margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .hero-title { font-family:'Sora',sans-serif; font-size:32px; color:var(--text); margin-bottom:10px; }
+    .hero-title span { color: var(--primary); }
+    .hero-search {
+      max-width: 600px; margin: 1.5rem auto; display:flex; gap:10px;
+    }
+    .hero-search input {
+      flex:1; padding: 15px 20px; font-size: 18px;
+      border: 2px solid var(--border); border-radius: 15px; outline:none;
+      background: var(--bg); color: var(--text);
+    }
+    .hero-search button {
+      padding: 0 25px; font-size: 18px; font-weight:bold;
+      background: var(--primary); color: white; border: none; border-radius: 15px; cursor:pointer;
+    }
+    /* Thèmes ODEJ */
+    .themes-container { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-top:1.5rem; }
+    .theme-pill {
+      padding: 10px 20px; border-radius: 30px; font-size: 16px; font-weight: 600;
+      display:flex; align-items:center; gap:8px; cursor:pointer;
+      background: var(--bg); border: 2px solid var(--border); color: var(--text);
+    }
+    .theme-pill:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+
+    /* 2. Le Classement en 3 onglets */
+    .classement-section {
+      background: var(--surface); border-radius: 20px; padding: 2rem;
+      border: 2px solid var(--border); margin-bottom: 2rem; width: 100%;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .section-title { font-family:'Sora',sans-serif; font-size:24px; margin-bottom: 1.5rem; display:flex; align-items:center; gap:10px; }
+    .tabs { display:flex; gap:15px; margin-bottom: 1.5rem; background: var(--bg); padding:10px; border-radius:15px; }
+    .tab-btn {
+      flex:1; padding: 12px 0; font-size: 18px; font-weight: 700;
+      text-align: center; border-radius: 10px; border: none; cursor: pointer;
+      background: transparent; color: var(--text-muted); transition:0.2s;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    
+    .rank-row {
+      display:flex; align-items:center; gap:15px; padding:15px;
+      border-bottom: 2px solid var(--bg); font-size:18px;
+    }
+    .rank-num { font-size:24px; font-weight:bold; width:30px; color:var(--text-muted); }
+    .rank-row:nth-child(2) .rank-num { color: #f59e0b; } /* Or */
+    .rank-name { flex:1; font-weight:600; }
+    .rank-pts { font-family:'Sora',sans-serif; font-weight:bold; color:var(--primary); font-size:20px; }
+
+    /* 3. Fil d'actualité scrollable */
+    .feed-section {
+      background: var(--surface); border-radius: 20px; padding: 2rem;
+      border: 2px solid var(--border); width: 100%;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .feed-scroll {
+      max-height: 400px; overflow-y: auto; padding-right:10px;
+    }
+    .post {
+      background: var(--bg); border-radius: 15px; padding: 1.5rem; margin-bottom: 15px;
+    }
+    .post-header { display:flex; align-items:center; gap:15px; margin-bottom:10px; }
+    .post-author { font-size:18px; font-weight:bold; }
+    .post-time { font-size:14px; color:var(--text-muted); }
+    .post-content { font-size:16px; line-height:1.5; }
+    .post-tag { display:inline-block; padding:5px 10px; background:var(--surface); border-radius:10px; font-size:14px; margin-top:10px; color:var(--primary); font-weight:bold;}
+
+    /* ══ PETITE MESSAGERIE EN BAS À GAUCHE ══ */
+    .mini-chat {
+      position: fixed; bottom: 0; left: calc(var(--sidebar-w) + 20px);
+      width: 300px; background: var(--surface); border: 2px solid var(--border);
+      border-bottom: none; border-radius: 15px 15px 0 0; z-index: 100;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+    }
+    .chat-header {
+      background: var(--primary); color: white; padding: 12px 15px;
+      border-radius: 12px 12px 0 0; font-weight: bold; font-size: 16px;
+      display: flex; justify-content: space-between; cursor: pointer;
+    }
+    .chat-body { padding: 15px; max-height: 200px; overflow-y: auto; display:none; } /* Caché par défaut */
+    .chat-msg { margin-bottom: 10px; font-size: 14px; border-bottom: 1px solid var(--bg); padding-bottom:5px;}
+    .chat-msg strong { color: var(--primary); }
+
+    /* Custom Scrollbar pour le look jeune */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- MENU À GAUCHE -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌟</div>
+      <div class="logo-text">Origo</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Mon Menu</div>
+      <a class="nav-item active"><span class="nav-icon">🏠</span> Accueil</a>
+      <a class="nav-item"><span class="nav-icon">🏆</span> Classement</a>
+      <a class="nav-item"><span class="nav-icon">🔭</span> Les Clubs</a>
+      <a class="nav-item"><span class="nav-icon">📅</span> Événements</a>
+      <a class="nav-item"><span class="nav-icon">💡</span> Mes Projets</a>
+    </div>
+    
+    <!-- 🌙 AJOUT DU BOUTON DARK MODE ICI -->
+    <div style="padding: 1rem;">
+      <div class="nav-item" onclick="toggleMode()" style="background: var(--bg); border: 1px solid var(--border);">
+        <span class="nav-icon" id="mode-icon">🌙</span> 
+        <span id="mode-label">Mode Sombre</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BARRE EN HAUT (PROFIL) -->
+  <header class="topbar">
+    <div class="topbar-actions">
+      <div class="icon-btn">🔔</div>
+      <div class="profile-btn">
+        <div class="avatar">YA</div>
+        <span style="font-weight:bold; font-size:16px;">Yacine</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL (PROFIL CLUB) -->
+  <main class="main">
+    
+    <!-- En-tête du Club -->
+    <div class="hero-section">
+      <div style="width:100px; height:100px; background:var(--primary); color:white; border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:40px; margin:0 auto 20px auto;">🤖</div>
+      <h1 class="hero-title">Club Robotique ESI</h1>
+      <p style="color:var(--text-muted);">Innovation, IA & Développement matériel</p>
+      <button style="margin-top:20px; padding:12px 30px; background:var(--primary); color:white; border:none; border-radius:12px; font-weight:bold; cursor:pointer;">Rejoindre ce Club</button>
+    </div>
+
+    <!-- Informations Détaillées -->
+    <div class="classement-section">
+      <h2 class="section-title">📋 Informations du Club</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        <div class="post">
+          <div style="font-size:14px; color:var(--text-muted);">Directeur</div>
+          <div style="font-size:18px; font-weight:bold;">M. Ahmed Benali</div>
+        </div>
+        <div class="post">
+          <div style="font-size:14px; color:var(--text-muted);">Wilaya</div>
+          <div style="font-size:18px; font-weight:bold;">16 - Alger</div>
+        </div>
+        <div class="post">
+          <div style="font-size:14px; color:var(--text-muted);">Participants</div>
+          <div style="font-size:18px; font-weight:bold;">45 membres actifs</div>
+        </div>
+        <div class="post">
+          <div style="font-size:14px; color:var(--text-muted);">Ancienneté</div>
+          <div style="font-size:18px; font-weight:bold;">Créé en 2018 (8 ans)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description & Projets -->
+    <div class="feed-section">
+      <h2 class="section-title">🎯 À propos & Activités</h2>
+      <p style="line-height:1.8; color:var(--text);">
+        Le Club Robotique de l'ESI est une communauté passionnée par les nouvelles technologies. 
+        Nous travaillons sur des projets d'intelligence artificielle, de domotique et de robotique industrielle. 
+        Chaque année, nous participons à des compétitions nationales pour tester nos prototypes.
+      </p>
+      
+      <h3 style="margin: 20px 0 10px 0;">Projets en cours :</h3>
+      <div class="post">
+        <strong>Drone autonome de surveillance :</strong> Projet visant à optimiser les secours en milieu difficile.
+      </div>
+      <div class="post">
+        <strong>Bras articulé imprimé en 3D :</strong> Utilisation de capteurs de pression pour la précision.
+      </div>
+    </div>
+
+  </main>
+  <div class="mini-chat" onclick="document.getElementById('chatBody').style.display = document.getElementById('chatBody').style.display === 'block' ? 'none' : 'block'">
+    <div class="chat-header">
+      <span>💬 Mes Messages (2)</span>
+      <span>▲</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg">
+        <strong>Sami :</strong> Tu viens à la réunion de demain ?
+      </div>
+      <div class="chat-msg">
+        <strong>Lina :</strong> Super ton projet en informatique !
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });  
+    
+    // ⚙️ Le script fonctionne maintenant car le bouton existe en HTML
+    function toggleMode() {
+        const html = document.documentElement;
+        const isDark = html.getAttribute("data-theme") === "dark";
+        
+        html.setAttribute("data-theme", isDark ? "light" : "dark");
+        
+        document.getElementById("mode-icon").textContent = isDark ? "🌙" : "☀️";
+        document.getElementById("mode-label").textContent = isDark ? "Mode Sombre" : "Mode Clair";
+    }
+
+    function setRole(btn) {
+        document.querySelectorAll(".role-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+    }
+  </script>
+</body>
+</html>
